@@ -1,6 +1,6 @@
-# NG Production — Website Photo & Video Production House
+# NFA Production — Website Photo & Video Production House
 
-Website portfolio & booking untuk NG Production. Dibangun dengan Next.js (App Router), Tailwind CSS, Supabase, FullCalendar, dan Framer Motion.
+Website portfolio & booking untuk NFA Production. Dibangun dengan Next.js (App Router), Tailwind CSS, Supabase, FullCalendar, dan Framer Motion.
 
 ## ✨ Fitur
 
