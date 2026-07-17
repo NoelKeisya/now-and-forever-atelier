@@ -85,7 +85,7 @@ export interface EditingQueueItem {
 export interface Database {
   public: {
     Tables: {
-      bookings: {
+      bookings: {Relationships: []
         Row: Booking;
         Insert: Omit<Booking, "id" | "created_at" | "status"> & {
           status?: BookingStatus;
@@ -93,19 +93,19 @@ export interface Database {
         Update: Partial<Booking>;
         Relationships: [];
       };
-      packages: {
+      packages: {Relationships: []
         Row: Package;
         Insert: Omit<Package, "id">;
         Update: Partial<Package>;
         Relationships: [];
       };
-      testimonials: {
+      testimonials: {Relationships: []
         Row: Testimonial;
         Insert: Omit<Testimonial, "id">;
         Update: Partial<Testimonial>;
         Relationships: [];
       };
-      editing_queue: {
+      editing_queue: {Relationships: []
         Row: EditingQueueItem;
         Insert: Omit<EditingQueueItem, "id" | "created_at"> & {
           id?: string;
@@ -114,7 +114,7 @@ export interface Database {
         Update: Partial<EditingQueueItem>;
         Relationships: [];
       };
-      profiles: {
+      profiles: {Relationships: []
         Row: Profile;
         Insert: Omit<Profile, "created_at"> & { created_at?: string };
         Update: Partial<Profile>;
