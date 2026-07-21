@@ -5,6 +5,16 @@
 
 create extension if not exists "uuid-ossp";
 
+-- Tabel paket harga (dibuat DULUAN, karena bookings punya foreign key ke sini)
+create table if not exists packages (
+  id uuid primary key default uuid_generate_v4(),
+  name text not null,
+  price numeric not null,
+  description text not null,
+  features text[] not null default '{}',
+  is_popular boolean not null default false
+);
+
 -- Tabel booking
 create table if not exists bookings (
   id uuid primary key default uuid_generate_v4(),
@@ -19,16 +29,6 @@ create table if not exists bookings (
   status text not null default 'pending' check (status in ('pending', 'confirmed', 'cancelled')),
   package_id uuid references packages(id),
   created_at timestamptz not null default now()
-);
-
--- Tabel paket harga
-create table if not exists packages (
-  id uuid primary key default uuid_generate_v4(),
-  name text not null,
-  price numeric not null,
-  description text not null,
-  features text[] not null default '{}',
-  is_popular boolean not null default false
 );
 
 -- Tabel testimoni
